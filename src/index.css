@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Primary Colors */
+  --color-primary-pink: #FF9898;
+  --color-primary-purple: #8054FF;
+  --color-accent-gold: #FFC46C;
+  
+  /* Background Colors */
+  --color-bg-primary: #18181C;
+  --color-bg-secondary: #222228;
+  --color-bg-tertiary: #2D2D33;
+  --color-bg-light: #3B3B42;
+  
+  /* Text Colors */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #9E9E9E;
+  
+  /* Brand Colors */
+  --color-google-blue: #518EF8;
+  --color-twitter-blue: #03A9F4;
+  --color-facebook-blue: #1877F2;
+  --color-success-green: #28B446;
+  
+  --font-sans: 'Poppins', Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Gradient Utilities - Define before use */
+@layer utilities {
+  .bg-gradient-primary {
+    background: linear-gradient(92.51deg, #FF9898 0.48%, #8054FF 100%);
+  }
+
+  .bg-gradient-pink-to-purple {
+    background: linear-gradient(92.51deg, #FF9898 0.48%, #8054FF 100%);
+  }
+
+  .bg-gradient-pink-to-purple-alt {
+    background: linear-gradient(135.66deg, #FF9898 14.73%, #8054FF 86.33%);
+  }
+  
+  .bg-gradient-secondary {
+    background: linear-gradient(135.66deg, #FF9898 14.73%, #8054FF 86.33%);
+  }
+  
+  .bg-gradient-dark {
+    background: linear-gradient(170.45deg, #3D3D46 -17.62%, #222228 44.86%);
+  }
+  
+  .bg-gradient-primary-radial {
+    background: radial-gradient(782.08% 1388.98% at 31.82% -6.82%, #FF9898 0%, #8054FF 100%);
+  }
+  
+  .bg-gradient-radial-dark {
+    background: radial-gradient(1202.04% 1056.38% at 42.92% -7.08%, #494955 0%, #141414 100%);
+  }
+  
+  .text-gradient-primary {
+    background: linear-gradient(92.51deg, #FF9898 0.48%, #8054FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-pink-to-purple {
+    background: linear-gradient(92.51deg, #FF9898 0.48%, #8054FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow {
+    @apply border border-[#3B3B42] shadow-lg;
+  }
+
+  .border-glow-active {
+    @apply border-[#FF9898] shadow-[0_0_20px_rgba(255,152,152,0.2)];
+  }
+
+  .gap-card {
+    @apply gap-6;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .glow-effect {
+    @apply shadow-[0_0_30px_rgba(255,152,152,0.2)];
+  }
+
+  .glow-effect-hover:hover {
+    @apply shadow-[0_0_40px_rgba(255,152,152,0.3)];
+  }
+
+  .container-responsive {
+    @apply px-4 sm:px-6 md:px-8 lg:px-12;
+  }
+
+  .scroll-smooth-custom {
+    @apply scroll-smooth;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: #18181C;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background: #3B3B42;
+    border-radius: 4px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background: #FF9898;
+  }
+}
+
+@layer base {
+  * {
+    @apply transition-colors duration-300;
+  }
+
+  body {
+    @apply bg-[#18181C] text-white font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-bold;
+  }
+}
+
+@layer components {
+  /* Card Components */
+  .card-base {
+    @apply bg-[#222228] border border-[#3B3B42] rounded-2xl transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply border-[#FF9898] shadow-lg;
+  }
+
+  /* Icon Components */
+  .icon-gradient {
+    background: linear-gradient(92.51deg, #FF9898 0.48%, #8054FF 100%);
+    @apply rounded-xl flex items-center justify-center;
+  }
+
+  /* Button Components */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg font-semibold transition-all duration-300;
+  }
+
+  .btn-gradient {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 300ms;
+    background: linear-gradient(92.51deg, #FF9898 0.48%, #8054FF 100%);
+    color: white;
+  }
+
+  .btn-gradient:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transform: scale(1.05);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 300ms;
+    background-color: transparent;
+    border: 1px solid #3B3B42;
+    color: white;
+  }
+
+  .btn-outline:hover {
+    border-color: #FF9898;
+  }
+
+  /* Text Components */
+  .heading-xl {
+    @apply text-5xl font-bold text-white;
+  }
+
+  .heading-lg {
+    @apply text-4xl font-bold text-white;
+  }
+
+  .heading-md {
+    @apply text-2xl font-bold text-white;
+  }
+
+  .text-muted {
+    @apply text-[#9E9E9E];
+  }
+
+  /* Badge Components */
+  .badge-base {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .badge-gradient {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: linear-gradient(92.51deg, #FF9898 0.48%, #8054FF 100%);
+    color: white;
+  }
+
+  .badge-outline {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background-color: #2D2D33;
+    color: white;
+    border: 1px solid #3B3B42;
+  }
+}
+
